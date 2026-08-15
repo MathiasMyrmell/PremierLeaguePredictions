@@ -16,35 +16,42 @@ const COLORS = [
   "#db2777",
 ];
 
-const WIDTH = 640;
-const HEIGHT = 280;
-const MARGIN = { top: 12, right: 12, bottom: 24, left: 28 };
+const WIDTH = 320;
+const ROW_HEIGHT = 16;
+const MARGIN = { top: 10, right: 12, bottom: 10, left: 30 };
 const PLOT_WIDTH = WIDTH - MARGIN.left - MARGIN.right;
-const PLOT_HEIGHT = HEIGHT - MARGIN.top - MARGIN.bottom;
 
 export default function SeasonChart({ rounds, series }: Props) {
   const allPoints = series.flatMap((s) => s.points);
-  const minY = Math.min(0, ...allPoints);
-  const maxY = Math.max(0, ...allPoints);
-  const yRange = maxY - minY || 1;
+  const minX = Math.min(0, ...allPoints);
+  const maxX = Math.max(0, ...allPoints);
+  const xRange = maxX - minX || 1;
 
-  const xFor = (index: number) =>
-    MARGIN.left + (rounds.length > 1 ? (index / (rounds.length - 1)) * PLOT_WIDTH : PLOT_WIDTH / 2);
-  const yFor = (value: number) => MARGIN.top + (1 - (value - minY) / yRange) * PLOT_HEIGHT;
-  const zeroY = yFor(0);
+  const plotHeight = rounds.length > 1 ? (rounds.length - 1) * ROW_HEIGHT : ROW_HEIGHT;
+  const height = MARGIN.top + MARGIN.bottom + plotHeight;
 
-  // Cap x-axis labels so they stay readable on a phone screen even late in the season.
-  const labelStep = Math.max(1, Math.ceil(rounds.length / 6));
+  const xFor = (value: number) => MARGIN.left + ((value - minX) / xRange) * PLOT_WIDTH;
+  const yFor = (index: number) =>
+    MARGIN.top + (rounds.length > 1 ? index * ROW_HEIGHT : plotHeight / 2);
+  const zeroX = xFor(0);
+
+  // Cap round labels so they stay readable even across a full 38-round season.
+  const labelStep = Math.max(1, Math.ceil(rounds.length / 19));
   const rankedForLegend = [...series].sort((a, b) => (b.points.at(-1) ?? 0) - (a.points.at(-1) ?? 0));
 
   return (
     <div className="flex flex-col gap-3">
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="w-full" role="img" aria-label="Poengutvikling per runde">
-        <line x1={MARGIN.left} x2={WIDTH - MARGIN.right} y1={zeroY} y2={zeroY} stroke="#d4d4d8" strokeDasharray="4 4" />
+      <svg
+        viewBox={`0 0 ${WIDTH} ${height}`}
+        className="w-full"
+        role="img"
+        aria-label="Poengutvikling per runde"
+      >
+        <line x1={zeroX} x2={zeroX} y1={MARGIN.top} y2={height - MARGIN.bottom} stroke="#d4d4d8" strokeDasharray="4 4" />
 
         {rounds.map((round, i) =>
           i % labelStep === 0 ? (
-            <text key={round} x={xFor(i)} y={HEIGHT - 6} fontSize={10} textAnchor="middle" fill="#71717a">
+            <text key={round} x={MARGIN.left - 6} y={yFor(i) + 3} fontSize={9} textAnchor="end" fill="#71717a">
               {round}
             </text>
           ) : null
@@ -52,12 +59,12 @@ export default function SeasonChart({ rounds, series }: Props) {
 
         {series.map((s, seriesIndex) => {
           const color = COLORS[seriesIndex % COLORS.length];
-          const path = s.points.map((value, i) => `${i === 0 ? "M" : "L"}${xFor(i)},${yFor(value)}`).join(" ");
+          const path = s.points.map((value, i) => `${i === 0 ? "M" : "L"}${xFor(value)},${yFor(i)}`).join(" ");
           const lastIndex = s.points.length - 1;
           return (
             <g key={s.slug}>
               <path d={path} fill="none" stroke={color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
-              <circle cx={xFor(lastIndex)} cy={yFor(s.points[lastIndex])} r={3} fill={color} />
+              <circle cx={xFor(s.points[lastIndex])} cy={yFor(lastIndex)} r={3} fill={color} />
             </g>
           );
         })}

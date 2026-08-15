@@ -22,7 +22,7 @@ export default function BottomNav() {
             <Link
               key={link.href}
               href={link.href}
-              className={`flex flex-1 flex-col items-center justify-center gap-0.5 py-3 text-xs font-medium transition-colors ${
+              className={`flex flex-1 flex-col items-center justify-center gap-1 py-4 text-xs font-medium transition-colors ${
                 active ? "text-[var(--pl-purple)]" : "text-zinc-500"
               }`}
             >
