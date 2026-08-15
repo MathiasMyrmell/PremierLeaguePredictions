@@ -1,3 +1,4 @@
+import { normalize } from "./normalize";
 import { PlayerStat } from "./types";
 
 const API_URL = "https://api.football-data.org/v4/competitions/PL/scorers?limit=100";
@@ -11,14 +12,6 @@ type ApiScorer = {
 type ApiScorersResponse = {
   scorers: ApiScorer[];
 };
-
-function normalize(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]/g, "");
-}
 
 /** Finds a named player's live stats via fuzzy normalized-name comparison. */
 export function matchPlayerStat(name: string, scorers: PlayerStat[]): PlayerStat | undefined {

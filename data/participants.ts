@@ -33,8 +33,9 @@ export const participants: Participant[] = [
     ],
     extraAnswers: {
       "tenth-place": "brighton",
-      "top-assister": ["Spiller A", "Spiller B", "Spiller C"],
-      "top-scorer": ["Spiller X", "Spiller Y", "Spiller Z"],
+      "top-assister": ["Jeremy Doku", "Dominik Szoboszlai", "Morgan Rogers", "Martin Ødegaard"],
+      "top-scorer": ["Benjamin Šeško", "Alexander Isak", "João Pedro", "Viktor Gyökeres"],
+      "manager-sacked-first": "everton",
     },
   },
   {
@@ -64,8 +65,9 @@ export const participants: Participant[] = [
     ],
     extraAnswers: {
       "tenth-place": "bournemouth",
-      "top-assister": ["Spiller B", "Spiller C", "Spiller A"],
-      "top-scorer": ["Spiller Y", "Spiller Z", "Spiller X"],
+      "top-assister": ["Dominik Szoboszlai", "Morgan Rogers", "Martin Ødegaard", "Jeremy Doku"],
+      "top-scorer": ["Alexander Isak", "Viktor Gyökeres", "Benjamin Šeško", "João Pedro"],
+      "manager-sacked-first": "hull",
     },
   },
 ];

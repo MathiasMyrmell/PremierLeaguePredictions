@@ -1,4 +1,5 @@
 import { teams } from "@/data/teams";
+import { normalize } from "./normalize";
 import { LiveStanding } from "./types";
 
 const API_URL = "https://api.football-data.org/v4/competitions/PL/standings";
@@ -20,14 +21,6 @@ type ApiStandingsResponse = {
     table: ApiStandingRow[];
   }[];
 };
-
-function normalize(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]/g, "");
-}
 
 /** Matches a live API team name against our internal team ids via fuzzy normalized-name comparison. */
 export function matchTeamId(apiTeamName: string, apiShortName?: string, apiTla?: string): string | undefined {

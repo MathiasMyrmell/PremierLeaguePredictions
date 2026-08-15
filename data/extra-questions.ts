@@ -26,22 +26,34 @@ export const extraQuestions: ExtraQuestion[] = [
   },
   {
     id: "top-assister",
-    title: "Ranger sesongens toppassist",
-    description: "Ranger disse tre spillerne fra flest til færrest målgivende pasninger.",
+    title: "Ranger de fire spillerne på assists",
+    description:
+      "Ranger disse fire spillerne innbyrdes fra flest til færrest målgivende pasninger denne sesongen. Det er rekkefølgen mellom de fire som gir poeng - ikke om noen av dem faktisk blir sesongens toppassist.",
     type: "ranking",
-    options: ["Spiller A", "Spiller B", "Spiller C"],
+    options: ["Jeremy Doku", "Dominik Szoboszlai", "Morgan Rogers", "Martin Ødegaard"],
     pointsPerCorrect: 1,
     liveStat: "assists",
-    // correctAnswer: ["Spiller B", "Spiller A", "Spiller C"],
+    // correctAnswer: ["Jeremy Doku", "Dominik Szoboszlai", "Morgan Rogers", "Martin Ødegaard"],
   },
   {
     id: "top-scorer",
-    title: "Ranger sesongens toppscorer",
-    description: "Ranger disse tre spillerne fra flest til færrest mål.",
+    title: "Ranger de fire spillerne på mål",
+    description:
+      "Ranger disse fire spillerne innbyrdes fra flest til færrest mål denne sesongen. Det er rekkefølgen mellom de fire som gir poeng - ikke om noen av dem faktisk blir sesongens toppscorer.",
     type: "ranking",
-    options: ["Spiller X", "Spiller Y", "Spiller Z"],
+    options: ["Benjamin Šeško", "Alexander Isak", "João Pedro", "Viktor Gyökeres"],
     pointsPerCorrect: 1,
     liveStat: "goals",
-    // correctAnswer: ["Spiller Y", "Spiller X", "Spiller Z"],
+    // correctAnswer: ["Benjamin Šeško", "Alexander Isak", "João Pedro", "Viktor Gyökeres"],
+  },
+  {
+    id: "manager-sacked-first",
+    title: "Hvilken klubb sparker sin manager først?",
+    description:
+      "Velg klubben du tror gir sin manager sparken først denne sesongen. Vi bruker klubbnavnet i stedet for managernavnet, siden det er mer robust for endringer underveis.",
+    type: "single-pick",
+    options: teams.map((team) => team.id),
+    pointsPerCorrect: 3,
+    // correctAnswer: "everton",
   },
 ];

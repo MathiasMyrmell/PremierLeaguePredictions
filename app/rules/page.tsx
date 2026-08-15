@@ -56,7 +56,7 @@ export default async function RulesPage() {
           {extraQuestions.map((question) => (
             <li key={question.id}>
               <span className="font-medium">{question.title}</span> — {question.pointsPerCorrect}{" "}
-              poeng per riktig {question.type === "ranking" ? "plassering" : "svar"}
+              poeng {question.type === "ranking" ? "per riktig plassering" : "for riktig svar"}
             </li>
           ))}
         </ul>
